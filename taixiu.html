@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Tài Xỉu</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 50px; }
+    button { padding: 10px 20px; font-size: 18px; cursor: pointer; }
+    #result { margin-top: 20px; font-size: 22px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>🎲 Game Tài Xỉu 🎲</h2>
+  <button onclick="play()">🍚mở bát🍚</button>
+  <div id="result"></div>
+
+  <script>
+    function play() {
+      // Tạo 3 số xúc xắc ngẫu nhiên (1-6)
+      let dice = [
+        Math.floor(Math.random() * 6) + 1,
+        Math.floor(Math.random() * 6) + 1,
+        Math.floor(Math.random() * 6) + 1
+      ];
+
+      let total = dice[0] + dice[1] + dice[2];
+      let result = "";
+
+      if (dice[0] === dice[1] && dice[1] === dice[2]) {
+        result = " Nổ hũ💥";
+      } else if (total >= 4 && total <= 10) {
+        result = "Xỉu 🎲";
+      } else {
+        result = "Tài 🎲";
+      }
+
+      document.getElementById("result").innerHTML =
+        "Xúc xắc: " + dice.join(" - ") + "<br>Tổng = " + total + "<br>Kết quả: " + result;
+    }
+  </script>
+</body>
+</html>
